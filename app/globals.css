@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(98, 64, 255, 0.16), transparent 34%),
+    radial-gradient(circle at 80% 20%, rgba(40, 121, 255, 0.12), transparent 25%),
+    linear-gradient(180deg, #090909 0%, #050607 100%);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(74, 144, 255, 0.35);
+  color: white;
+}
+
+.glass {
+  background: rgba(8, 12, 18, 0.65);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.text-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.shadow-neon {
+  box-shadow:
+    0 0 0 1px rgba(99, 153, 255, 0.12),
+    0 18px 80px rgba(0, 0, 0, 0.55);
+}
+
+.noisy {
+  position: relative;
+}
+
+.noisy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.085;
+  mix-blend-mode: screen;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.9) 0.3px, transparent 0.9px),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.7) 0.3px, transparent 0.9px),
+    radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.55) 0.3px, transparent 0.9px);
+  background-size: 240px 240px;
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black;
+}
